@@ -33,6 +33,10 @@
 ;; Disable this because I don't use ccls and its bindings shadow C-h prefix in
 ;; CC buffers.
 (package! ccls :disable t)
+;; On Windows `bash' resolves to the WSL launcher (WindowsApps\bash.exe).
+;; bash-completion starts it from corfu's capf while typing in sh-mode, which
+;; blocks for many seconds and then fails.
+(package! bash-completion :disable (featurep :system 'windows))
 
 ;; You can override the recipe of a built in package without having to specify
 ;; all the properties for `:recipe'. These will inherit the rest of its recipe
