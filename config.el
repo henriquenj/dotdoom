@@ -106,6 +106,11 @@
 (after! flycheck
   (add-hook 'org-mode-hook (lambda () (flycheck-mode -1))))
 
+;; Open every .md file in gfm-mode. Doom's markdown module only does this for
+;; README files and leaves the rest in plain markdown-mode. Pushing to the front
+;; of `auto-mode-alist' puts this ahead of both entries.
+(add-to-list 'auto-mode-alist '("\\.md\\'" . gfm-mode))
+
 ;; Scrach buffer starts in text-mode
 (setq doom-scratch-initial-major-mode 'text-mode)
 
